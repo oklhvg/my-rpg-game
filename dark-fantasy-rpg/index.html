@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eclipse of the Abyss - Dark Fantasy RPG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="expansion.css">
+</head>
+<body id="game-body">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+        <div class="brand-title">
+            <span class="brand-logo">🌑</span>
+            <div>
+                <h1>ECLIPSE OF THE ABYSS</h1>
+                <div class="brand-subtitle">Dark Fantasy RPG • V4 Awakening Edition</div>
+            </div>
+        </div>
+
+        <div class="currency-bar">
+            <div class="currency-pill gold" title="ทองคำ">🪙 <span id="ui-gold">0</span></div>
+            <div class="currency-pill gems" title="เพชรวิญญาณ">💎 <span id="ui-gems">0</span></div>
+            <div class="currency-pill stones" title="หินตีบวก">🔮 <span id="ui-stones">0</span></div>
+            <div class="currency-pill reroll" title="ตั๋วสุ่มเผ่าพันธุ์">🧬 <span id="ui-rerolls">0</span></div>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn btn-sm" id="btn-audio-toggle" title="เปิด/ปิดเสียง">🔊 เสียง: เปิด</button>
+            <button class="btn btn-sm" id="btn-open-stats">📊 สถิติ</button>
+            <button class="btn btn-sm btn-gold" id="btn-open-save">💾 เซฟ/ย้ายเครื่อง</button>
+        </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN LAYOUT -->
+    <main class="main-layout">
+        <!-- LEFT PANEL: HERO STATUS & EQUIPPED GEAR -->
+        <section class="panel left-panel">
+            <div class="panel-title">
+                <span>🛡️ ข้อมูลผู้กล้า</span>
+                <span class="tag" id="ui-level-tag">Lv. 1</span>
+            </div>
+
+            <div class="hero-header">
+                <div class="hero-avatar" id="hero-avatar-box">
+                    <span id="ui-hero-icon">🧑</span>
+                    <span class="hero-badge-tier" id="ui-race-tier-badge">V1</span>
+                </div>
+                <div class="hero-meta">
+                    <h2 id="ui-hero-race">Human (มนุษย์)</h2>
+                    <div class="hero-tags">
+                        <span class="tag" id="ui-hero-class">⚔️ อัศวินทมิฬ</span>
+                        <span class="tag" id="ui-skill-points">SP: 1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HP BAR -->
+            <div class="bar-group">
+                <div class="bar-label">
+                    <span>❤️ พลังชีวิต (HP)</span>
+                    <span id="ui-hp-text">100 / 100</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-hp" id="ui-hp-bar" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- EXP BAR -->
+            <div class="bar-group">
+                <div class="bar-label">
+                    <span>✨ ค่าประสบการณ์ (EXP)</span>
+                    <span id="ui-exp-text">0 / 100</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-exp" id="ui-exp-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- STAMINA BAR -->
+            <div class="bar-group">
+                <div class="bar-label">
+                    <span>💨 ความอึด (Stamina)</span>
+                    <span id="ui-stamina-text">100 / 100</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-stamina" id="ui-stamina-bar" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- AWAKENING METER -->
+            <div class="bar-group">
+                <div class="bar-label">
+                    <span>🔥 พลังตื่นรู้ (Awakening)</span>
+                    <span id="ui-awake-text">0%</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-awake" id="ui-awake-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-crimson" id="btn-awaken" style="width: 100%; margin-bottom: 10px;" disabled>
+                ⚡ ปลดปล่อยพลังตื่นรู้ (Awaken)
+            </button>
+
+            <!-- STATS SUMMARY -->
+            <div class="stats-grid">
+                <div class="stat-box"><span>⚔️ ATK</span><span id="stat-atk">15</span></div>
+                <div class="stat-box"><span>🛡️ DEF</span><span id="stat-def">5</span></div>
+                <div class="stat-box"><span>💥 CRIT</span><span id="stat-crit">5%</span></div>
+                <div class="stat-box"><span>🔥 C.DMG</span><span id="stat-critdmg">150%</span></div>
+                <div class="stat-box"><span>⚡ SPD</span><span id="stat-spd">1.00x</span></div>
+                <div class="stat-box"><span>🩸 ดูดเลือด</span><span id="stat-lifesteal">0%</span></div>
+            </div>
+
+            <!-- EQUIPPED SLOTS -->
+            <div class="panel-title" style="margin-top: 8px;">
+                <span>🎒 อุปกรณ์ที่สวมใส่</span>
+            </div>
+            <div class="equipped-slots" id="ui-equipped-slots"></div>
+        </section>
+
+        <!-- CENTER PANEL: BATTLE ARENA -->
+        <section class="panel center-panel">
+            <!-- ZONE SELECTOR -->
+            <div class="zone-selector" id="ui-zone-selector"></div>
+
+            <!-- ARENA STAGE (3D WebGL) -->
+            <div class="battle-stage has-3d" id="ui-battle-stage">
+                <div id="arena-3d-canvas" class="arena-3d-canvas"></div>
+                <div class="stage-top-row hud-overlay">
+                    <div>
+                        <strong id="ui-zone-name" style="font-size: 0.95rem; text-shadow:0 2px 6px #000;">ป่าต้องสาป</strong>
+                        <div id="ui-zone-desc" style="font-size: 0.74rem; color: #e2e8f0; text-shadow:0 1px 4px #000;"></div>
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                        <span class="hint-3d-badge">🎥 ลากหมุนกล้อง 3D • คลิกเพื่อโจมตี</span>
+                        <div id="ui-boss-timer" class="boss-timer-badge" style="display: none;">
+                            ⏳ บอสจะหนีใน: <span id="ui-boss-time-val">45</span>s
+                        </div>
+                    </div>
+                </div>
+
+                <div class="monster-arena hud-overlay" id="ui-monster-arena">
+                    <button class="monster-sprite-btn" id="btn-attack-monster" title="คลิกเพื่อโจมตี!">
+                        <span id="ui-monster-icon">🟢</span>
+                    </button>
+                    <div class="monster-name-tag" id="ui-monster-name">สไลม์เน่าเปื่อย (Lv.1)</div>
+                    <div class="boss-skill-banner" id="ui-boss-skill-banner" style="display: none;"></div>
+                    <div class="combat-status-row">
+                        <span class="combo-badge" id="ui-combo-badge" style="display:none;">COMBO x1</span>
+                        <span class="stance-badge" id="ui-stance-badge" style="display:none;">🛡️ ตั้งรับ</span>
+                    </div>
+                    <div class="monster-hp-wrap">
+                        <div class="bar-label" style="text-shadow:0 1px 4px #000;">
+                            <span>HP ศัตรู</span>
+                            <span id="ui-monster-hp-text">90 / 90</span>
+                        </div>
+                        <div class="bar-track" style="height: 14px;">
+                            <div class="bar-fill bar-boss" id="ui-monster-hp-bar" style="width: 100%"></div>
+                        </div>
+                        <div class="telegraph-wrap" id="ui-telegraph-wrap">
+                            <div class="bar-label" style="font-size:0.7rem; margin-top:4px; color:#fda4af;">
+                                <span id="ui-telegraph-label">⏳ ศัตรูกำลังเตรียมโจมตี...</span>
+                                <span id="ui-telegraph-pct">0%</span>
+                            </div>
+                            <div class="bar-track" style="height: 6px;">
+                                <div class="bar-fill bar-telegraph" id="ui-telegraph-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="combat-controls action-dock hud-overlay">
+                    <button class="btn action-btn btn-crimson" id="btn-manual-attack" title="โจมตีปกติ (คลิก / Space)">
+                        <span class="action-icon">⚔️</span>
+                        <span class="action-label">ฟันเร็ว</span>
+                        <span class="action-cost" id="ui-atk-cd">18 STM</span>
+                    </button>
+                    <button class="btn action-btn btn-gold" id="btn-heavy-attack" title="ฟันหนักทรงพลัง (Q)">
+                        <span class="action-icon">🗡️</span>
+                        <span class="action-label">ฟันหนัก</span>
+                        <span class="action-cost">38 STM</span>
+                    </button>
+                    <button class="btn action-btn btn-arcane" id="btn-block-attack" title="ตั้งรับ/Parry ลดดาเมจ (E)">
+                        <span class="action-icon">🛡️</span>
+                        <span class="action-label">ตั้งรับ</span>
+                        <span class="action-cost">15 STM</span>
+                    </button>
+                    <button class="btn action-btn" id="btn-dodge-roll" title="หลบหลีกการโจมตี (Shift)">
+                        <span class="action-icon">💨</span>
+                        <span class="action-label">หลบหลีก</span>
+                        <span class="action-cost">24 STM</span>
+                    </button>
+                </div>
+
+                <div class="combat-sub-controls hud-overlay">
+                    <button class="btn btn-sm" id="btn-auto-battle">🤖 Auto-Battle: ปิด</button>
+                    <button class="btn btn-sm btn-gold" id="btn-challenge-boss">💀 ท้าทายบอสโซน</button>
+                    <button class="btn btn-sm btn-emerald" id="btn-heal-potion">🧪 ดื่มยาฟื้นฟู (50G)</button>
+                </div>
+            </div>
+
+            <!-- ACTIVE SKILLS BAR -->
+            <div class="skill-bar" id="ui-skill-bar"></div>
+
+            <!-- COMBAT LOG -->
+            <div class="combat-log" id="ui-combat-log"></div>
+        </section>
+
+        <!-- RIGHT PANEL: MANAGEMENT TABS -->
+        <section class="panel right-panel">
+            <div class="tab-nav tab-nav-expanded">
+                <button class="tab-btn active" data-tab="inventory">🎒 กระเป๋า</button>
+                <button class="tab-btn" data-tab="enhance">⚒️ ตีบวก</button>
+                <button class="tab-btn" data-tab="gacha">🎲 กาชา/ร้าน</button>
+                <button class="tab-btn" data-tab="race">🧬 เผ่าพันธุ์</button>
+                <button class="tab-btn" data-tab="class">📜 อาชีพ/สกิล</button>
+                <button class="tab-btn" data-tab="quests">🏆 ภารกิจ</button>
+                <button class="tab-btn" data-tab="craft">🔨 คราฟต์</button>
+                <button class="tab-btn" data-tab="tower">🗼 หอคอย 50</button>
+                <button class="tab-btn" data-tab="extra">🐾 สัตว์/รูน</button>
+                <button class="tab-btn" data-tab="bestiary">📖 สารานุกรม</button>
+                <button class="tab-btn" data-tab="raid">🌍 World Boss</button>
+                <button class="tab-btn" data-tab="story">📘 เนื้อเรื่อง</button>
+                <button class="tab-btn" data-tab="arena">⚔️ PvP Arena</button>
+                <button class="tab-btn" data-tab="mastery">🌟 Mastery</button>
+                <button class="tab-btn" data-tab="ascension">🔄 จุติ</button>
+                <button class="tab-btn" data-tab="fusion">⚗️ ผสาน/สุ่ม</button>
+                <button class="tab-btn" data-tab="expedition">🏰 สำรวจ</button>
+                <button class="tab-btn" data-tab="settings">⚙️ ตั้งค่า</button>
+                <button class="tab-btn" data-tab="chronicle">🏰 กิลด์/ไพ่</button>
+                <button class="tab-btn" data-tab="alchemy">🧪 ยา/สกิน</button>
+                <button class="tab-btn" data-tab="odyssey">🌀 Rift/ล่า</button>
+                <button class="tab-btn" data-tab="social">📬 โค้ด/ถ่าย</button>
+                <button class="tab-btn" data-tab="mega">👑 40 ระบบ</button>
+                <button class="tab-btn" data-tab="online">🌐 Online</button>
+            </div>
+
+            <!-- TAB 1: INVENTORY -->
+            <div class="tab-content active" id="tab-inventory">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span style="font-size:0.82rem; color:var(--text-muted);">จำนวนไอเทม: <strong id="ui-inv-count">0</strong></span>
+                    <button class="btn btn-sm" id="btn-sell-commons">💰 ขาย Common/Uncommon ทั้งหมด</button>
+                </div>
+                <div class="inv-list" id="ui-inventory-list"></div>
+            </div>
+
+            <!-- TAB 2: ENHANCE -->
+            <div class="tab-content" id="tab-enhance">
+                <div id="ui-enhance-panel"></div>
+            </div>
+
+            <!-- TAB 3: GACHA & SHOP -->
+            <div class="tab-content" id="tab-gacha">
+                <div class="sub-card">
+                    <h4>🎲 กาชาอุปกรณ์แห่งขุมนรก</h4>
+                    <p>สุ่มรับอาวุธ เกราะ และเครื่องประดับระดับ Common - Mythic</p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn btn-arcane" id="btn-gacha-1">สุ่ม 1 ครั้ง (💎 15)</button>
+                        <button class="btn btn-gold" id="btn-gacha-10">สุ่ม 10 ครั้ง (💎 135)</button>
+                    </div>
+                    <div id="ui-gacha-result" style="margin-top:10px;"></div>
+                </div>
+
+                <div class="sub-card">
+                    <h4>🧬 สุ่มเปลี่ยนเผ่าพันธุ์ (Race Reroll)</h4>
+                    <p>เปลี่ยนสายเลือดเป็น 1 ใน 6 เผ่าพันธุ์ (Human, Angel, Demon, Cyborg, Mink, Shark)</p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn btn-crimson" id="btn-reroll-ticket">ใช้ตั๋วสุ่มเผ่า (🧬 1)</button>
+                        <button class="btn btn-arcane" id="btn-reroll-gems">สุ่มด้วยเพชร (💎 25)</button>
+                    </div>
+                </div>
+
+                <div class="sub-card">
+                    <h4>🛒 ร้านค้าเสบียงและหินตีบวก</h4>
+                    <p>ซื้อทรัพยากรที่จำเป็นสำหรับการอัปเกรดตัวละคร</p>
+                    <div style="display:flex; flex-direction:column; gap:7px;" id="ui-shop-list"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: RACE & V1-V4 TRIALS -->
+            <div class="tab-content" id="tab-race">
+                <div id="ui-race-panel"></div>
+            </div>
+
+            <!-- TAB 5: CLASS & SKILL TREE -->
+            <div class="tab-content" id="tab-class">
+                <div id="ui-class-panel"></div>
+            </div>
+
+            <!-- TAB 6: DAILY QUESTS & ACHIEVEMENTS -->
+            <div class="tab-content" id="tab-quests">
+                <h4 style="color:#fde68a; margin-bottom:8px;">📅 ภารกิจรายวัน (Daily Quests)</h4>
+                <div id="ui-daily-quests-list"></div>
+                <h4 style="color:#fde68a; margin:14px 0 8px;">🏆 ความสำเร็จ (Achievements 20 รายการ)</h4>
+                <div id="ui-achievements-list"></div>
+            </div>
+
+            <!-- TAB 7: CRAFTING -->
+            <div class="tab-content" id="tab-craft">
+                <div id="ui-crafting-panel"></div>
+            </div>
+
+            <!-- TAB 8: 50-FLOOR ABYSSAL TOWER -->
+            <div class="tab-content" id="tab-tower">
+                <div id="ui-tower-panel"></div>
+            </div>
+
+            <!-- TAB 9: PETS, RUNES & TITLES -->
+            <div class="tab-content" id="tab-extra">
+                <div id="ui-extra-panel"></div>
+            </div>
+
+            <!-- TAB 10: BESTIARY ENCYCLOPEDIA -->
+            <div class="tab-content" id="tab-bestiary">
+                <div id="ui-bestiary-panel"></div>
+            </div>
+
+            <!-- TAB 11: WORLD BOSS RAID -->
+            <div class="tab-content" id="tab-raid">
+                <div id="ui-raid-panel"></div>
+            </div>
+
+            <!-- TAB 12: NPC STORY & QUESTLINE -->
+            <div class="tab-content" id="tab-story">
+                <div id="ui-story-panel"></div>
+            </div>
+
+            <!-- TAB 13: PVP ARENA -->
+            <div class="tab-content" id="tab-arena">
+                <div id="ui-arena-panel"></div>
+            </div>
+
+            <!-- TAB 14: SKILL MASTERY -->
+            <div class="tab-content" id="tab-mastery">
+                <div id="ui-mastery-panel"></div>
+            </div>
+
+            <!-- TAB 15: REBIRTH / PRESTIGE -->
+            <div class="tab-content" id="tab-ascension">
+                <div id="ui-ascension-panel"></div>
+            </div>
+
+            <!-- TAB 16: ITEM FUSION & SUBSTATS -->
+            <div class="tab-content" id="tab-fusion">
+                <div id="ui-fusion-panel"></div>
+            </div>
+
+            <!-- TAB 17: EXPEDITIONS -->
+            <div class="tab-content" id="tab-expedition">
+                <div id="ui-expedition-panel"></div>
+            </div>
+
+            <!-- TAB 18: SETTINGS & LOADOUTS -->
+            <div class="tab-content" id="tab-settings">
+                <div id="ui-settings-panel"></div>
+            </div>
+
+            <!-- TAB 19: CHRONICLE (SYSTEMS 1-5) -->
+            <div class="tab-content" id="tab-chronicle">
+                <div id="ui-chronicle-panel"></div>
+            </div>
+
+            <!-- TAB 20: ALCHEMY & TRANSMOG (SYSTEMS 6-10) -->
+            <div class="tab-content" id="tab-alchemy">
+                <div id="ui-alchemy-panel"></div>
+            </div>
+
+            <!-- TAB 21: ODYSSEY (SYSTEMS 11-16) -->
+            <div class="tab-content" id="tab-odyssey">
+                <div id="ui-odyssey-panel"></div>
+            </div>
+
+            <!-- TAB 22: SOCIAL, CODES & PHOTO (SYSTEMS 17-20) -->
+            <div class="tab-content" id="tab-social">
+                <div id="ui-social-panel"></div>
+            </div>
+
+            <!-- TAB 23: MEGA PACK (40 SYSTEMS) -->
+            <div class="tab-content" id="tab-mega">
+                <div id="ui-mega-panel"></div>
+            </div>
+
+            <!-- TAB 24: MULTIPLAYER ONLINE -->
+            <div class="tab-content" id="tab-online">
+                <div id="ui-online-panel"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: PLAYER STATS -->
+    <div class="modal-backdrop" id="modal-stats">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>📊 สถิติผู้เล่น (Player Statistics)</h3>
+                <button class="btn btn-sm" id="btn-close-stats">✖ ปิด</button>
+            </div>
+            <div id="ui-stats-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: SAVE / EXPORT / IMPORT -->
+    <div class="modal-backdrop" id="modal-save">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>💾 ระบบเซฟเกม (Auto-Save & Transfer)</h3>
+                <button class="btn btn-sm" id="btn-close-save">✖ ปิด</button>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
+                เกมจะบันทึกอัตโนมัติลง LocalStorage ทุกๆ 10 วินาที และทุกครั้งที่จบการต่อสู้หรืออัปเกรด
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                <button class="btn btn-emerald" id="btn-save-now">💾 บันทึกทันที</button>
+                <button class="btn btn-gold" id="btn-export-save">📤 Export โค้ดเซฟ</button>
+                <button class="btn btn-crimson" id="btn-reset-save">🗑️ รีเซ็ตเซฟใหม่</button>
+            </div>
+            <label style="font-size:0.8rem; color:#fde68a;">โค้ดเซฟสำหรับย้ายเครื่อง (Export / Import):</label>
+            <textarea class="save-textarea" id="ui-save-code" placeholder="กด Export เพื่อรับโค้ดเซฟ หรือวางโค้ดเซฟที่นี่แล้วกด Import..."></textarea>
+            <button class="btn btn-arcane" id="btn-import-save" style="width:100%;">📥 Import โค้ดเซฟเพื่อโหลดข้อมูล</button>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="ui-toast-container"></div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="data.js"></script>
+    <script src="world_data.js"></script>
+    <script src="endgame_data.js"></script>
+    <script src="audio.js"></script>
+    <script src="scene3d.js"></script>
+    <script src="systems.js"></script>
+    <script src="endgame.js"></script>
+    <script src="ascension.js"></script>
+    <script src="chronicle.js"></script>
+    <script src="odyssey.js"></script>
+    <script src="mega_pack.js"></script>
+    <script src="online.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* ============================================================================
+   ECLIPSE OF THE ABYSS - DARK FANTASY RPG
+   expansion.css: Styles for Crafting, 50-Floor Tower, Pets, Runes, Titles, Bestiary
+   ============================================================================ */
+
+.mat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.mat-chip {
+    background: #10101a;
+    border: 1px solid var(--border-dark);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tower-preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 3px;
+}
+
+.tab-nav.tab-nav-expanded {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* 3D Photo Mode hides distracting HUD overlays */
+body.photo-mode-active .left-panel,
+body.photo-mode-active .right-panel,
+body.photo-mode-active .combat-log,
+body.photo-mode-active .skill-bar,
+body.photo-mode-active .hud-overlay {
+    opacity: 0.12;
+    transition: opacity 0.25s ease;
+}
+
+body.photo-mode-active .right-panel {
+    opacity: 1 !important;
+}
+
+body.photo-mode-active .battle-stage {
+    min-height: 520px;
+}
